@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Worlds – Privacy Policy</title>
+<style>
+  :root{ color-scheme:dark; }
+  body{ margin:0; background:#0a0919; color:#f6f2ff; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main{ max-width:760px; margin:0 auto; padding:32px 18px 60px; }
+  h1{ color:#ffe39a; font-size:28px; margin:0 0 4px; } h2{ color:#c4b5fd; font-size:19px; margin-top:28px; }
+  .muted{ color:#a8a1d4; } section+section{ border-top:1px solid rgba(255,255,255,.1); margin-top:36px; padding-top:8px; }
+  [dir=rtl]{ text-align:right; }
+  .langbar{ display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:14px; } select{ font:inherit; background:#1c1840; color:#fff; border:1px solid #4c3fa0; border-radius:10px; padding:6px 10px; }
+</style>
+</head>
+<body><main>
+<div class="langbar"><label for="lng">🌐</label><select id="lng"></select></div>
+<section id="tr" hidden></section>
+<section id="en">
+<h1>Privacy Policy – English Worlds</h1>
+<p class="muted">Applies to "English Worlds" (with ads) and "English Worlds Premium" (ad-free). Last updated: November 2026.</p>
+<h2>What we collect</h2>
+<p>Nothing that identifies you. The app has no accounts and no sign-up. The name you type, your avatar, your progress, medals and settings are saved <b>only on your device</b> and are never sent to us.</p>
+<h2>Advertising (free version only)</h2>
+<p>The free version shows ads from Google AdMob, only when the device is online. Ads are requested as <b>child-directed</b> and limited to the <b>"G" (general audiences)</b> rating, so no personalized ads are shown. Google may process device information (such as the advertising ID and IP address) to show and measure ads, as described in Google's privacy policy: https://policies.google.com/privacy. The Premium version contains no ads and does not include the ad SDK at all.</p>
+<h2>Notifications</h2>
+<p>If you turn on the daily reminder, it is scheduled locally on your device at the time you choose. You can turn it off at any time in the profile screen.</p>
+<h2>Pronunciation</h2>
+<p>The speaker button uses your device's built-in text-to-speech. The app does not use the microphone and does not record audio.</p>
+<h2>Children</h2>
+<p>The app is suitable for children and adults. We do not knowingly collect personal information from anyone, including children.</p>
+<h2>Deleting your data</h2>
+<p>Use "Reset progress" in the profile screen, or uninstall the app – all data is removed from the device.</p>
+<h2>Contact</h2>
+<p>Questions can be sent through the "Contact developer" link on the app's Google Play page.</p>
+</section>
+
+<script src="privacy-i18n.js"></script>
+<script>
+/* shows the policy in the app's language (privacy.html?lang=xx), with the English reference version below it */
+(function () {
+  var T = window.EW_PRIVACY || {}, names = { en: 'English', he: 'עברית', ar: 'العربية', ru: 'Русский', fr: 'Français', es: 'Español', pt: 'Português', de: 'Deutsch', it: 'Italiano', zh: '中文', ja: '日本語', ko: '한국어', hi: 'हिन्दी', bn: 'বাংলা', ur: 'اردو', fa: 'فارسی', tr: 'Türkçe', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', pl: 'Polski', uk: 'Українська', nl: 'Nederlands', ro: 'Română', el: 'Ελληνικά', sw: 'Kiswahili', ms: 'Bahasa Melayu', tl: 'Filipino', am: 'አማርኛ', hu: 'Magyar', cs: 'Čeština' };
+  var rtl = { he: 1, ar: 1, ur: 1, fa: 1 };
+  var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1] || (navigator.language || 'en').slice(0, 2);
+  var sel = document.getElementById('lng');
+  Object.keys(names).forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = names[c]; sel.appendChild(o); });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+  function show(c) {
+    var box = document.getElementById('tr'), a = T[c]; sel.value = names[c] ? c : 'en';
+    if (!a) { box.hidden = true; box.innerHTML = ''; return; }
+    var h = '<h1>' + esc(a[0]) + '</h1><p class="muted">' + esc(a[1]) + '</p>';
+    for (var i = 2; i < a.length; i += 2) h += '<h2>' + esc(a[i]) + '</h2><p>' + esc(a[i + 1]) + '</p>';
+    box.innerHTML = h; box.hidden = false; box.dir = rtl[c] ? 'rtl' : 'ltr'; box.lang = c;
+  }
+  sel.onchange = function () { show(sel.value); };
+  show(q);
+})();
+</script>
+</main></body>
+</html>
