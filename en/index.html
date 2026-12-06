@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yossi Greenberg — Apps</title>
+<meta name="description" content="Yossi Greenberg — educational and everyday apps. Matematikli, English Worlds and more.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{--pen:#2346ff;--vio:#7b3fe4;--ink:#1d1d2b;--mut:#5d6175;--bg:#f7f5ef;--card:#fff;--line:#e3e5ee;--hi:#ffd23f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--pen)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(247,245,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:62px}
+nav img{width:38px;height:38px}nav b{font-size:19px}nav .sp{flex:1}
+nav a.l{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.hero{background:linear-gradient(140deg,var(--vio),var(--pen));color:#fff}
+.hero .wrap{padding-top:70px;padding-bottom:70px;text-align:center}
+.hero h1{font-size:46px;line-height:1.15;margin:0 0 12px}
+.hero p{font-size:20px;opacity:.92;max-width:680px;margin:0 auto 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:12px 22px;font-weight:700;text-decoration:none;background:var(--hi);color:#3d2a00}
+section{padding:60px 0}
+h2{font-size:32px;margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 auto 30px;max-width:640px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.app:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+.app .top{display:flex;align-items:center;gap:12px}
+.app img,.app .ph{width:64px;height:64px;border-radius:16px;flex:none}
+.app .ph{display:grid;place-items:center;background:#eef1ff;color:var(--pen);font-size:28px;font-weight:800}
+.app h3{margin:0;font-size:21px}.app .cat{font-size:14px;color:var(--mut)}
+.app p{margin:0;color:var(--mut);font-size:15.5px;flex:1}
+.badge{align-self:flex-start;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:#e7f7ee;color:#18804a}
+.badge.soon{background:#fff4d6;color:#8a5b00}
+.app.tbd{border-style:dashed;opacity:.8}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.v div{font-size:30px}.v h3{margin:6px 0 4px;font-size:18px}.v p{margin:0;color:var(--mut);font-size:15px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;max-width:640px;margin:0 auto}
+.contact a.mail{font-size:22px;font-weight:700;text-decoration:none}
+footer{background:#11163a;color:#c9cde6;padding:30px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:860px){.apps,.vals{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}nav a.l{display:none}}
+@media(max-width:560px){.apps,.vals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="../logo.svg" alt=""><b>Yossi Greenberg</b><span class="sp"></span><a class="l" href="#apps">Apps</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a><a class="l" href="privacy.html">Privacy</a><a class="l" href="../" lang="he">עברית</a></div></nav>
+
+<header class="hero"><div class="wrap">
+ <h1>Apps that make life a little easier</h1>
+ <p>We build apps for learning, practice and everyday use — friendly, well designed, and respectful of your privacy.</p>
+ <a class="btn" href="#apps">See all apps ↓</a>
+</div></header>
+
+<section id="apps"><div class="wrap">
+ <h2>Our apps</h2>
+ <p class="sub">Tap an app for details, screenshots and its privacy policy.</p>
+ <div class="apps">
+  <a class="app" href="matematikli/">
+   <div class="top"><img src="../matematikli/icon.png" alt=""><div><h3>Matematikli</h3><div class="cat">Education · Israeli math matriculation (Bagrut)</div></div></div>
+   <p>The full Israeli Bagrut math syllabus (3, 4 and 5 units) with step-by-step explanations, an offline exercise solver, games and exams. App language: Hebrew.</p>
+   <span class="badge soon">Coming soon to Google Play</span>
+  </a>
+  <a class="app" href="english-worlds/">
+   <div class="top"><img src="../english-worlds/icon.png" alt=""><div><h3>English Worlds</h3><div class="cat">Education · Learn English</div></div></div>
+   <p>3,000 words, 3,000 sentences and 200 grammar rules (A1–C1) across 10 worlds, with games, tests and a dictionary with pronunciation. For kids and adults, in 30 interface languages.</p>
+   <span class="badge soon">Coming soon to Google Play</span>
+  </a>
+  <!-- APPS:more — הוסיפו כאן כרטיס לכל אפליקציה נוספת -->
+  <div class="app tbd"><div class="top"><div class="ph">+</div><div><h3>More apps</h3><div class="cat">Coming soon</div></div></div><p>More apps are on the way. Want to hear first? Drop us a line.</p><span class="badge soon">In development</span></div>
+ </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap">
+ <h2>What guides us</h2><p class="sub">A few simple principles behind every app we make.</p>
+ <div class="vals">
+  <div class="v"><div>🔒</div><h3>Privacy first</h3><p>Your data stays on your device. We never sell data.</p></div>
+  <div class="v"><div>🌍</div><h3>Made for real people</h3><p>Natural language, right-to-left support and clear, friendly design.</p></div>
+  <div class="v"><div>📶</div><h3>Works offline</h3><p>Wherever possible — so you can use it anywhere.</p></div>
+ </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+ <div class="contact"><h2 style="font-size:26px">Contact</h2><p class="sub" style="margin-bottom:12px">Questions, ideas, bug reports or partnerships:</p><a class="mail" href="mailto:770770yg@gmail.com">770770yg@gmail.com</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b style="color:#fff">Yossi Greenberg</b> · App development · <a href="mailto:770770yg@gmail.com">770770yg@gmail.com</a></div>
+ <div><a href="privacy.html">General privacy policy</a> · <a href="matematikli/privacy.html">Privacy — Matematikli</a> · <a href="../english-worlds/privacy.html">Privacy — English Worlds</a></div>
+ <div style="width:100%;font-size:13px;opacity:.75">© 2026 Yossi Greenberg. All apps are private and independent and are not affiliated with any government body.</div>
+</div></footer>
+</body>
+</html>
