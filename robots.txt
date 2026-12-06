@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://770770goo.github.io/sitemap.xml
