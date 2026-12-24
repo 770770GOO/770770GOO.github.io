@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>תמיכה — יוסי גרינברג אפליקציות</title><meta name="description" content="תמיכה באפליקציות של יוסי גרינברג: English Worlds ומתמטיקלי.">
-<style>body{margin:0;background:#f7f5ef;color:#1d1d2b;font:17px/1.7 system-ui,Arial,sans-serif}.wrap{max-width:820px;margin:0 auto;padding:32px 20px}a{color:#2346ff}.card{background:#fff;border:1px solid #e3e5ee;border-radius:20px;padding:24px;margin:18px 0}h1{font-size:34px}h2{font-size:23px}</style></head>
+<style>body{margin:0;background:#f7f5ef;color:#1d1d2b;font:17px/1.7 system-ui,Arial,sans-serif}.wrap{max-width:820px;margin:0 auto;padding:32px 20px}a{color:#2346ff}.card{background:#fff;border:1px solid #e3e5ee;border-radius:20px;padding:24px;margin:18px 0}h1{font-size:34px}h2{font-size:23px}#rf label{display:block;font-weight:600;margin:12px 0 6px}#rf textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #c9cdda;border-radius:12px}#rf button{font:inherit;font-weight:600;min-height:48px;padding:0 24px;margin-top:14px;border:0;border-radius:99px;background:#2346ff;color:#fff}#rf .s{background:#eceef6;color:#1d1d2b}</style></head>
 <body><div class="wrap"><p><a href="./">‹ כל האפליקציות</a></p><h1>תמיכה ויצירת קשר</h1>
 <div class="card"><h2>יוסי גרינברג — פיתוח אפליקציות</h2><p>אימייל: <a href="mailto:770770yg@gmail.com">770770yg@gmail.com</a></p><p>כתבו לנו על תקלה, הצעה או שאלה, וציינו את שם האפליקציה ודגם הטלפון.</p></div>
+<div class="card" id="report"><h2>דיווח על טעות</h2><p>כתבו מה לא נכון ולחצו על שליחה. ההודעה תיפתח באימייל שלכם, וזהו.</p><form id="rf"><label for="rt">מה לא נכון?</label><textarea id="rt" rows="4" maxlength="1500" required></textarea><label for="rd">פרטים שהאפליקציה הוסיפה (אפשר למחוק)</label><textarea id="rd" rows="4" maxlength="800" dir="auto"></textarea><button type="submit">שליחה</button> <button type="button" id="rc" class="s">העתקה</button> <span id="rs" role="status"></span></form></div>
 <div class="card"><h2>שאלות נפוצות</h2><p><strong>ההתקדמות שלי נמחקה. מה עושים?</strong><br>ההתקדמות נשמרת במכשיר. אם השתמשתם בקוד העברת התקדמות, אפשר לשחזר בעזרתו בהגדרות האפליקציה.</p>
 <p><strong>איך מוחקים את הנתונים שלי?</strong><br>מחיקת האפליקציה מוחקת את הנתונים שנשמרו במכשיר. איננו שומרים חשבון משתמש בשרת. לבקשת מחיקה או שאלת פרטיות כתבו לנו באימייל.</p>
 <p><strong>האפליקציה עובדת בלי אינטרנט?</strong><br>כן, הלמידה עובדת בלי חיבור. פרסומות צריכות אינטרנט.</p></div>
 <p><a href="privacy.html">מדיניות פרטיות כללית</a> · <a href="english-worlds/privacy.html">Privacy — English Worlds</a> · <a href="matematikli/privacy.html">פרטיות — מתמטיקלי</a></p>
-<p>© 2026 יוסי גרינברג. כל האפליקציות פרטיות ועצמאיות ואינן מטעם גוף ממשלתי.</p></div></body></html>
+<p>© 2026 יוסי גרינברג. כל האפליקציות פרטיות ועצמאיות ואינן מטעם גוף ממשלתי.</p></div><script>
+/* An app opens this page as support.html#report?l=he&t=details. What stands after # never reaches the server */
+(function(){var $=function(i){return document.getElementById(i)},m=location.hash.match(/^#report\?(.*)$/),q=new URLSearchParams(m?m[1]:''),en=q.get('l')==='en',done='הועתק';
+$('rd').value=(q.get('t')||'').slice(0,800);
+if(en){var r=$('report');r.lang='en';r.dir='ltr';r.querySelector('h2').textContent='Report a mistake';r.querySelector('p').textContent='Write what is wrong and press Send. The message opens in your own email app.';var l=r.querySelectorAll('label');l[0].textContent='What is wrong?';l[1].textContent='Details the app added (you may delete them)';r.querySelector('[type=submit]').textContent='Send';$('rc').textContent='Copy';done='Copied'}
+var text=function(){return $('rt').value.trim()+'\n\n'+$('rd').value.trim()};
+$('rf').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:770770yg@gmail.com?subject='+encodeURIComponent(en?'Report a mistake':'דיווח על טעות')+'&body='+encodeURIComponent(text())});
+$('rc').addEventListener('click',function(){navigator.clipboard.writeText(text()).then(function(){$('rs').textContent=done},function(){$('rt').select()})});
+if(m){$('report').scrollIntoView();$('rt').focus({preventScroll:true})}})();
+</script></body></html>
